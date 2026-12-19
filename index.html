@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0915">
+<title>RCBaing — Launcher</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0915;--panel:rgba(25,20,42,.82);--line:#ffffff20;--muted:#aaa2bd;--text:#f8f5ff;--a:#a878ff;--b:#ff6ec7;--cyan:#6ce8ff;--good:#69e5ad;--warn:#ffcc75}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 18% 15%,#38205d 0,transparent 36%),radial-gradient(ellipse at 85% 80%,#32133f 0,transparent 32%),linear-gradient(145deg,#090711,#111026 65%,#0b0915);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;display:grid;place-items:center}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);opacity:.35}
+.orb{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(75px);opacity:.18;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}.orb.one{background:#9b5cff;top:-160px;left:-100px}.orb.two{background:#ff50b9;bottom:-190px;right:-100px;animation-delay:-5s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.2)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:0 0 45px #a878ff80,0 0 100px #a878ff25}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{position:relative;z-index:2;width:min(460px,calc(100vw - 30px));padding:34px 30px 27px;text-align:center;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#211a36d9,#100e1ddf);backdrop-filter:blur(22px);box-shadow:0 28px 90px #0008;animation:rise .65s ease both}
+.brand{display:flex;justify-content:center;align-items:center;gap:11px;margin-bottom:25px;cursor:default;user-select:none}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:23px;font-weight:900;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 28px #a878ff55}.brandname{font-size:19px;font-weight:900;letter-spacing:1.2px}.brandname span{color:#c4a4ff}.orbital{width:112px;height:112px;margin:0 auto 22px;position:relative;display:grid;place-items:center}.orbital:before,.orbital:after{content:"";position:absolute;inset:0;border:1px solid #b994ff55;border-radius:50%;animation:spin 7s linear infinite}.orbital:after{inset:10px;border-color:#ff75d455;animation-direction:reverse;animation-duration:5s}.core{width:68px;height:68px;border-radius:23px;background:linear-gradient(145deg,#a878ff,#e15bb9);display:grid;place-items:center;font-size:31px;box-shadow:0 0 35px #a878ff66;animation:pulse 2.6s ease-in-out infinite}
+h1{font-size:22px;line-height:1.2;margin:0 0 7px;letter-spacing:.2px}#status{color:var(--muted);font-size:13px;min-height:22px}.progress{height:7px;background:#ffffff12;border-radius:99px;overflow:hidden;margin:23px 0 9px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b),var(--cyan));border-radius:99px;transition:width .22s ease;box-shadow:0 0 16px #b77cff88}.percent{display:flex;justify-content:space-between;color:#9289a9;font-size:11px}.foot{margin-top:24px;color:#77718d;font-size:11px}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px}.btn{border:1px solid var(--line);border-radius:12px;background:#ffffff0b;color:var(--text);padding:10px 14px;font-weight:700;cursor:pointer}.btn.primary{border:0;background:linear-gradient(120deg,#8758df,#bd55b2)}.btn:hover{filter:brightness(1.15)}.hidden{display:none!important}
+#maintenance{position:fixed;inset:0;z-index:8;background:#0b0915f5;display:grid;place-items:center;padding:20px}.maintbox{max-width:470px;text-align:center;padding:35px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}.maintbox h2{font-size:27px;margin:0 0 8px}.maintbox p{color:var(--muted)}
+#admin{position:fixed;z-index:20;inset:0;background:#070610eF;backdrop-filter:blur(18px);display:grid;place-items:center;padding:18px;overflow:auto}.adminbox{width:min(760px,100%);max-height:92vh;overflow:auto;border:1px solid #ffffff26;border-radius:22px;padding:22px;background:#171329;box-shadow:0 30px 100px #000b;text-align:left}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:15px}.adminhead h2{margin:0;font-size:21px}.adminhint{font-size:12px;color:var(--muted);margin:5px 0 18px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px;color:#c8bfdc;font-size:12px}.field input,.field select{width:100%;background:#0d0b17;color:#fff;border:1px solid #ffffff20;border-radius:10px;padding:11px;outline:none}.field input:focus,.field select:focus{border-color:var(--a)}.wide{grid-column:1/-1}.switchrow{display:flex;gap:10px;align-items:center;padding:12px;background:#ffffff08;border:1px solid #ffffff14;border-radius:11px;color:#ddd5ed;font-size:13px}.switchrow input{accent-color:#a878ff}.adminactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.notice{font-size:11px;color:#9d94b2;margin-top:13px}.toast{position:fixed;z-index:30;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 16px;background:#211a35;border:1px solid #7658a5;border-radius:12px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:520px){.wrap{padding:27px 20px}.settings{grid-template-columns:1fr}.wide{grid-column:auto}.adminbox{padding:17px}.orbital{width:96px;height:96px}.core{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb one"></div><div class="orb two"></div>
+<main class="wrap" id="launcher">
+  <div class="brand" id="brand" title="RCBaing Launcher"><div class="mark">R</div><div class="brandname">RC<span>BAING</span></div></div>
+  <div class="orbital"><div class="core">✦</div></div>
+  <h1 id="headline">Подготавливаем RCBaing</h1>
+  <div id="status" aria-live="polite">Проверяем настройки запуска…</div>
+  <div class="progress"><div class="fill" id="progressFill"></div></div>
+  <div class="percent"><span id="stage">ИНИЦИАЛИЗАЦИЯ</span><b id="percent">0%</b></div>
+  <div class="actions hidden" id="fallbackActions"><button class="btn primary" id="continueBtn">Открыть страницу</button><button class="btn" id="retryBtn">Повторить</button></div>
+  <div class="foot">RCBaing Launcher · <span id="year"></span> · <span id="version">v2.0</span></div>
+</main>
+<div id="maintenance" class="hidden"><div class="maintbox"><div style="font-size:38px">🛠️</div><h2>Технические работы</h2><p>Этот раздел временно обновляется. Скоро вернёмся!</p><button class="btn primary" id="maintInfo">Подробнее</button><p id="maintDetails" class="hidden">Режим обслуживания включён в локальных настройках RCBaing Launcher.</p></div></div>
+<section id="admin" class="hidden" aria-label="Панель управления"><div class="adminbox">
+  <div class="adminhead"><h2>✦ RCBaing Control Center</h2><button class="btn" id="closeAdmin">Закрыть ✕</button></div>
+  <p class="adminhint">Локальная панель управления этим браузером. Изменения сохраняются на устройстве.</p>
+  <div class="settings">
+    <label class="field">Режим страницы<select id="mode"><option value="normal">Обычный запуск</option><option value="maintenance">Технические работы</option></select></label>
+    <label class="field">Перенаправление<select id="redirectMode"><option value="auto">Автоматически по дате</option><option value="custom">Своя страница</option></select></label>
+    <label class="field wide" id="customWrap">Имя HTML-файла для перенаправления<input id="customPage" placeholder="Например: Standart_index.html" autocomplete="off"></label>
+    <label class="field">Задержка запуска (сек.)<input id="delay" type="number" min="1" max="15" value="3"></label>
+    <label class="field">Версия внизу экрана<input id="versionInput" maxlength="20" value="v2.0"></label>
+    <label class="switchrow wide"><input type="checkbox" id="showDebug"> Показывать техническую информацию при запуске</label>
+  </div>
+  <div class="adminactions"><button class="btn primary" id="saveSettings">Сохранить настройки</button><button class="btn" id="runNow">Сохранить и запустить</button><button class="btn" id="resetSettings">Сбросить настройки</button></div>
+  <div class="notice">Подсказка: открой панель сочетанием Ctrl + Shift + A, нажми на логотип 5 раз или добавь #admin к адресу. Это скрытый интерфейс, а не защищённая серверная админ-панель.</div>
+</div></section>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const STORAGE = 'rcbaing_launcher_v2';
+const DEFAULTS = {mode:'normal',redirectMode:'auto',customPage:'IndexStandartHomes.html',delay:3,version:'v2.0',showDebug:false};
+const STANDARD_PAGE = 'IndexStandartHomes.html';
+const NEWYEAR_PAGE  = 'IndexHomesNewYear.html';
+const HOLIDAYS = [
+  {day:9, month:4, file:'index9may.html',    label:'9 мая'},
+  {day:1, month:4, file:'1may_index.html',   label:'1 мая'},
+  {day:12,month:5, file:'12june_index.html', label:'12 июня'}
+];
+let settings = loadSettings(), progressTimer = null, targetPage = '';
+
+function loadSettings(){
+  try { const saved=JSON.parse(localStorage.getItem(STORAGE)||'{}'); return {...DEFAULTS,...saved}; }
+  catch { return {...DEFAULTS}; }
+}
+function persist(){ try{localStorage.setItem(STORAGE,JSON.stringify(settings));return true}catch{return false} }
+function safePageName(value){
+  const v=String(value||'').trim();
+  return /^[a-zA-Z0-9_-]+\.html$/i.test(v) ? v : null;
+}
+function getRedirectPage(date){
+  // Зима целиком: декабрь (11) и январь (0) — всегда новогодняя страница
+  if(date.getMonth()===11 || date.getMonth()===0) return NEWYEAR_PAGE;
+  const h=HOLIDAYS.find(x=>x.day===date.getDate() && x.month===date.getMonth());
+  return h ? h.file : STANDARD_PAGE;
+}
+function resolveTarget(){
+  if(settings.redirectMode==='custom'){
+    const safe=safePageName(settings.customPage);
+    if(safe) return safe;
+    notify('Некорректное имя файла — используем стандартную страницу');
+  }
+  return getRedirectPage(new Date());
+}
+function notify(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function setProgress(value,label,status){
+  $('progressFill').style.width=Math.max(0,Math.min(100,value))+'%';
+  $('percent').textContent=Math.round(value)+'%';
+  if(label)$('stage').textContent=label;
+  if(status)$('status').textContent=status;
+}
+function showMaintenance(){
+  $('launcher').classList.add('hidden');$('maintenance').classList.remove('hidden');
+}
+function launch(){
+  clearInterval(progressTimer);
+  if(settings.mode==='maintenance'){showMaintenance();return}
+  $('maintenance').classList.add('hidden');$('launcher').classList.remove('hidden');
+  targetPage=resolveTarget();
+  const delay=Math.max(1,Math.min(15,Number(settings.delay)||3))*1000;
+  const start=Date.now();
+  const stages=[
+    [12,'ИНИЦИАЛИЗАЦИЯ','Запускаем компоненты…'],
+    [32,'ПРОВЕРКА','Проверяем настройки и календарь…'],
+    [57,'ПОДГОТОВКА','Подготавливаем нужную страницу…'],
+    [82,'ЗАВЕРШЕНИЕ','Почти готово…']
+  ];
+  let stageIndex=0;
+  setProgress(3,'ИНИЦИАЛИЗАЦИЯ','Подключаем интерфейс RCBaing…');
+  progressTimer=setInterval(()=>{
+    const elapsed=Date.now()-start;
+    const pct=Math.min(96,3+elapsed/delay*93);
+    while(stageIndex<stages.length && pct>=stages[stageIndex][0]){
+      const s=stages[stageIndex++];setProgress(pct,s[1],s[2]);
+    }
+    // фикс №3: бар двигается всегда, отладка — дополнительно в статусе
+    $('progressFill').style.width=pct+'%';
+    $('percent').textContent=Math.round(pct)+'%';
+    if(settings.showDebug)$('status').textContent=`Цель: ${targetPage} · ${Math.round(pct)}%`;
+    if(elapsed>=delay){
+      clearInterval(progressTimer);setProgress(100,'ГОТОВО','Перенаправляем…');
+      setTimeout(()=>{window.location.href=targetPage},220);
+    }
+  },80);
+}
+function openAdmin(){
+  clearInterval(progressTimer);
+  $('admin').classList.remove('hidden');$('mode').value=settings.mode;$('redirectMode').value=settings.redirectMode;
+  $('customPage').value=settings.customPage;$('delay').value=settings.delay;$('versionInput').value=settings.version;$('showDebug').checked=!!settings.showDebug;
+  toggleCustom();
+}
+function closeAdmin(){ $('admin').classList.add('hidden');launch(); }
+function toggleCustom(){$('customWrap').style.display=$('redirectMode').value==='custom'?'flex':'none'}
+function save(){
+  const delay=Number($('delay').value);
+  if(!Number.isInteger(delay)||delay<1||delay>15){notify('Задержка должна быть от 1 до 15 секунд');return false}
+  const custom=safePageName($('customPage').value);
+  if($('redirectMode').value==='custom'&&!custom){notify('Укажи имя HTML-файла без папок и адресов');return false}
+  // фикс №4: не затираем сохранённую страницу в режиме «автоматически»
+  settings={mode:$('mode').value,redirectMode:$('redirectMode').value,
+    customPage:custom||settings.customPage||DEFAULTS.customPage,
+    delay,version:$('versionInput').value.trim()||'v2.0',showDebug:$('showDebug').checked};
+  if(!persist())notify('Браузер не разрешил сохранить настройки');
+  $('version').textContent=settings.version;notify('Настройки сохранены');return true;
+}
+$('saveSettings').onclick=save;
+$('runNow').onclick=()=>{if(save()){$('admin').classList.add('hidden');launch()}};
+$('closeAdmin').onclick=closeAdmin;
+$('resetSettings').onclick=()=>{settings={...DEFAULTS};persist();openAdmin();notify('Настройки сброшены')};
+$('redirectMode').onchange=toggleCustom;
+$('maintInfo').onclick=()=>$('maintDetails').classList.toggle('hidden');
+$('continueBtn').onclick=()=>{window.location.href=targetPage};
+$('retryBtn').onclick=launch;
+$('year').textContent=new Date().getFullYear();$('version').textContent=settings.version;
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='a'){e.preventDefault();openAdmin()}
+  if(e.key==='Escape'&&!$('admin').classList.contains('hidden'))closeAdmin();
+  const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  window.__rcbKeys=window.__rcbKeys||[];window.__rcbKeys.push(e.key);window.__rcbKeys=window.__rcbKeys.slice(-10);
+  if(code.every((k,i)=>window.__rcbKeys[i]?.toLowerCase()===k.toLowerCase())){
+    document.body.style.filter='hue-rotate(125deg)';notify('✦ Секретный режим активирован!');setTimeout(()=>document.body.style.filter='',5000);window.__rcbKeys=[];
+  }
+});
+let logoClicks=0,logoTimer; $('brand').addEventListener('click',()=>{
+  logoClicks++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoClicks=0,1400);
+  if(logoClicks>=5){logoClicks=0;openAdmin()}
+});
+if(location.hash==='#admin'||new URLSearchParams(location.search).has('admin')){openAdmin()}
+else if(settings.mode==='maintenance'){showMaintenance()}
+else launch();
+let coreClicks=0;document.querySelector('.core').addEventListener('click',()=>{
+  coreClicks++;if(coreClicks>=7){coreClicks=0;notify('✨ Ты нашёл маленький секрет RCBaing!');for(let i=0;i<18;i++){const p=document.createElement('i');p.textContent='✦';p.style.cssText=`position:fixed;z-index:10;left:${Math.random()*100}vw;top:${Math.random()*100}vh;color:${i%2?'#ff80d2':'#9e80ff'};font-style:normal;font-size:${12+Math.random()*18}px;pointer-events:none;transition:transform 1s,opacity 1s`;document.body.appendChild(p);requestAnimationFrame(()=>{p.style.transform=`translate(${Math.random()*100-50}px,${Math.random()*100-50}px) rotate(180deg)`;p.style.opacity='0'});setTimeout(()=>p.remove(),1100)}}
+});
+})();
+
+</script>
+</body>
+</html>
